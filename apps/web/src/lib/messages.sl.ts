@@ -5652,4 +5652,7 @@ export const MESSAGES_SL: Partial<Record<MessageKey, string>> = {
   "workspace.toolbarScale": "Velikost gumbov",
   "workspace.toolbarScaleHint": "Natančna nastavitev, od 50 do 150 %. Velja za ta brskalnik.",
   "workspace.toolbarScaleReset": "Privzeta velikost",
+  "crash.graphics": "Brskalniku je zmanjkalo grafičnega pomnilnika: zaprite druge 3D zavihke in znova naložite.",
+  "crash.graphicsMore": "Vaši osnutki ostanejo shranjeni v tem brskalniku. Če se ponovi, znova zaženite brskalnik in nato računalnik.",
+  "crash.reload": "Znova naloži stran",
 };

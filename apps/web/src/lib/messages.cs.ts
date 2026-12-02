@@ -5673,4 +5673,7 @@ export const MESSAGES_CS: Record<MessageKey, string> = {
   "workspace.toolbarScale": "Velikost tlačítek",
   "workspace.toolbarScaleHint": "Jemné nastavení od 50 do 150 %. Platí pro tento prohlížeč.",
   "workspace.toolbarScaleReset": "Výchozí velikost",
+  "crash.graphics": "Prohlížeči došla grafická paměť: zavřete ostatní 3D karty a načtěte stránku znovu.",
+  "crash.graphicsMore": "Vaše návrhy zůstávají uložené v tomto prohlížeči. Pokud se to bude opakovat, restartujte prohlížeč a potom počítač.",
+  "crash.reload": "Znovu načíst stránku",
 };

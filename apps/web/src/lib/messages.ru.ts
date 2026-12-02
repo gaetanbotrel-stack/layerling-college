@@ -5661,4 +5661,7 @@ export const MESSAGES_RU: Partial<Record<MessageKey, string>> = {
   "workspace.toolbarScale": "Размер кнопок",
   "workspace.toolbarScaleHint": "Точная настройка от 50 до 150 %. Действует для этого браузера.",
   "workspace.toolbarScaleReset": "Размер по умолчанию",
+  "crash.graphics": "Браузеру не хватает графической памяти: закройте другие вкладки с 3D и обновите страницу.",
+  "crash.graphicsMore": "Ваши проекты сохраняются в этом браузере. Если это повторится, перезапустите браузер, а затем компьютер.",
+  "crash.reload": "Обновить страницу",
 };

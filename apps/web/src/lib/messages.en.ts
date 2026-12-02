@@ -5674,6 +5674,9 @@ export const MESSAGES_EN = {
   "workspace.toolbarScale": "Button size",
   "workspace.toolbarScaleHint": "Fine setting, from 50 to 150 %. It applies to this browser.",
   "workspace.toolbarScaleReset": "Default size",
+  "crash.graphics": "Your browser has run out of graphics memory: close the other 3D tabs, then reload.",
+  "crash.graphicsMore": "Your designs are kept in this browser. If it happens again, restart the browser, then the computer.",
+  "crash.reload": "Reload the page",
 } as const;
 
 export type MessageKey = keyof typeof MESSAGES_EN;

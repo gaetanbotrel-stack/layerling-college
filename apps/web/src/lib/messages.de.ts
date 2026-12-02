@@ -5673,4 +5673,7 @@ export const MESSAGES_DE: Record<MessageKey, string> = {
   "workspace.toolbarScale": "Größe der Schaltflächen",
   "workspace.toolbarScaleHint": "Feineinstellung von 50 bis 150 %. Sie gilt für diesen Browser.",
   "workspace.toolbarScaleReset": "Standardgröße",
+  "crash.graphics": "Dem Browser fehlt Grafikspeicher: Schließe die anderen 3D-Tabs und lade die Seite neu.",
+  "crash.graphicsMore": "Deine Entwürfe bleiben in diesem Browser gespeichert. Passiert es wieder, starte den Browser und dann den Computer neu.",
+  "crash.reload": "Seite neu laden",
 };

@@ -5674,4 +5674,7 @@ export const MESSAGES_NL: Record<MessageKey, string> = {
   "workspace.toolbarScale": "Grootte van de knoppen",
   "workspace.toolbarScaleHint": "Fijne instelling, van 50 tot 150 %. Geldt voor deze browser.",
   "workspace.toolbarScaleReset": "Standaardgrootte",
+  "crash.graphics": "Je browser heeft niet genoeg grafisch geheugen: sluit de andere 3D-tabbladen en laad opnieuw.",
+  "crash.graphicsMore": "Je ontwerpen blijven in deze browser bewaard. Gebeurt het weer, start dan de browser en daarna de computer opnieuw.",
+  "crash.reload": "Pagina opnieuw laden",
 };

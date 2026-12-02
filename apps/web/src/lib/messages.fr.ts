@@ -5650,4 +5650,7 @@ export const MESSAGES_FR: Partial<Record<MessageKey, string>> = {
   "workspace.toolbarScale": "Taille des boutons",
   "workspace.toolbarScaleHint": "Réglage fin, de 50 à 150 %. Il vaut pour ce navigateur.",
   "workspace.toolbarScaleReset": "Taille par défaut",
+  "crash.graphics": "Votre navigateur n'a plus assez de mémoire graphique : fermez les autres onglets 3D puis rechargez.",
+  "crash.graphicsMore": "Vos conceptions restent gardées dans ce navigateur. Si cela continue, redémarrez le navigateur, puis l'ordinateur.",
+  "crash.reload": "Recharger la page",
 };

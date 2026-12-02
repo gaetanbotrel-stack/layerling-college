@@ -1,7 +1,7 @@
 "use client";
 
 import { Component, useState, type ErrorInfo, type ReactNode } from "react";
-import { AlertTriangle, Download, Home, PlusCircle } from "lucide-react";
+import { AlertTriangle, Download, Home, PlusCircle, RotateCw } from "lucide-react";
 import { t } from "@/lib/i18n";
 import { PROJECT_SHAPES_DB_NAME } from "@/lib/storageMigration";
 import { useMovablePanel } from "@/lib/useMovablePanel";
@@ -51,6 +51,11 @@ function saveBytes(bytes: Uint8Array, name: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** Collège : le navigateur n'a pas pu ouvrir de vue 3D (trop d'onglets 3D, mémoire graphique pleine). */
+export function isGraphicsContextError(error: Error | null | undefined) {
+  return /webgl context/i.test(error?.message ?? "");
+}
+
 export type SafeModeScreenProps = {
   error: Error | null;
   projectId?: string | null;
@@ -67,6 +72,8 @@ export type SafeModeScreenProps = {
 export function SafeModeScreen({ error, projectId, projectName, onGoToDashboard, onNewEmptyProject }: SafeModeScreenProps) {
   const movable = useMovablePanel<HTMLDivElement>("layerling.safeModePosition", { floatingStyle: { position: "absolute", margin: 0 } });
   const [backup, setBackup] = useState<"idle" | "busy" | "missing">("idle");
+
+  const graphics = isGraphicsContextError(error);
 
   const downloadBackup = async () => {
     if (!projectId) return;
@@ -92,7 +99,14 @@ export function SafeModeScreen({ error, projectId, projectName, onGoToDashboard,
           <strong id="safe-mode-title"><AlertTriangle size={20} aria-hidden="true" />{t("crash.title")}</strong>
         </header>
         <div className="safe-mode-body">
-          <p id="safe-mode-description">{t("crash.description")}</p>
+          {graphics ? (
+            <>
+              <p id="safe-mode-description"><strong>{t("crash.graphics")}</strong></p>
+              <p>{t("crash.graphicsMore")}</p>
+            </>
+          ) : (
+            <p id="safe-mode-description">{t("crash.description")}</p>
+          )}
           {projectName ? <p className="safe-mode-project">{t("crash.projectHint", { name: projectName })}</p> : null}
           {error?.message ? (
             <details className="safe-mode-details">
@@ -106,6 +120,12 @@ export function SafeModeScreen({ error, projectId, projectName, onGoToDashboard,
               <button type="button" className="primary" onClick={downloadBackup} disabled={backup === "busy"}>
                 <Download size={16} aria-hidden="true" />
                 {t("crash.downloadBackup")}
+              </button>
+            ) : null}
+            {graphics ? (
+              <button type="button" className="safe-mode-reload" onClick={() => window.location.reload()}>
+                <RotateCw size={16} aria-hidden="true" />
+                {t("crash.reload")}
               </button>
             ) : null}
             <button type="button" onClick={onGoToDashboard}>

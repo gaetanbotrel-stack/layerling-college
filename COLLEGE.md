@@ -14,6 +14,7 @@ L'objectif : proposer Layerling à des élèves de collège (6e à 3e) sur un h�
 - **Taille des boutons réglable** : 83 % par défaut en mode simple (au lieu de 125 %), et un curseur « Taille des boutons » de 50 à 150 % dans Réglages → Ruban (`apps/web/src/lib/toolbarSize.ts`), enregistré dans le navigateur du poste.
 - **Import d'un objet 3D (OBJ, STL, 3MF, STEP) : une fenêtre demande sa taille** (plus grand côté en mm, 50 mm proposés si l'objet est minuscule ou géant, proportions conservées), propose de **le redresser** (fichiers faits avec Z en haut : Sweet Home 3D, Blender…), puis le pose **au milieu du plateau** (`apps/web/src/lib/importSize.ts`). Les SVG, images et DXF gardent leur propre réglage.
 - **Message clair pour un fichier 3D vide ou abîmé** (« Le fichier n'a pas pu être lu ») au lieu d'une erreur technique.
+- **Message clair quand la vue 3D ne peut pas s'ouvrir** (« Error creating WebGL context », souvent trop d'onglets 3D) : « Votre navigateur n'a plus assez de mémoire graphique : fermez les autres onglets 3D puis rechargez. », avec un bouton « Recharger la page » (`apps/web/src/components/SafeModeErrorBoundary.tsx`).
 - **Aucun appel vers GitHub** depuis les postes (annonces, nouvelles versions) quand le logiciel est hébergé dans un sous-dossier.
 - **Pas de service worker** dans ce mode, pour éviter de copier 160 Mo sur chaque poste.
 - **Pas de stockage serveur partagé** : chaque élève enregistre son fichier `.lyl` sur son poste (supprimer `store.php` de l'export).

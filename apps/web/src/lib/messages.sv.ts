@@ -5668,4 +5668,7 @@ export const MESSAGES_SV: Partial<Record<MessageKey, string>> = {
   "workspace.toolbarScale": "Knappstorlek",
   "workspace.toolbarScaleHint": "Finjustering från 50 till 150 %. Gäller den här webbläsaren.",
   "workspace.toolbarScaleReset": "Standardstorlek",
+  "crash.graphics": "Webbläsaren har slut på grafikminne: stäng de andra 3D-flikarna och ladda om.",
+  "crash.graphicsMore": "Dina ritningar finns kvar i den här webbläsaren. Händer det igen, starta om webbläsaren och sedan datorn.",
+  "crash.reload": "Ladda om sidan",
 };
